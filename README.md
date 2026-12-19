@@ -76,6 +76,7 @@ liuyao-thinktank/
 ├── .gitignore                 # 排除金鑰、執行期資料與建置產物
 ├── pyproject.toml             # 套件資訊與相依套件
 ├── README.md
+├── render.yaml                # Render 一鍵部署設定（公開模式）
 └── start_app.bat              # Windows 一鍵啟動
 ```
 
@@ -194,6 +195,32 @@ python -m app.main
 
 預設網址為 <http://127.0.0.1:28107>，只綁定本機。
 
+### 公開網頁版（部署到 Render）
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/cutmelon233333/liuyao-rag-assistant)
+
+專案附有 `render.yaml`，可直接從 GitHub 部署成任何人都能開啟的網頁：
+
+1. 按上方 **Deploy to Render**，以 GitHub 帳號登入 Render。
+2. 確認服務名稱後按 **Apply**，等待建置完成（約 3～5 分鐘）。
+3. 取得網址，例如 `https://liuyao-rag-assistant.onrender.com`。之後每次 push 到 `main` 都會自動重新部署。
+
+部署版以**公開模式**（`--public`）執行，與本機版的差異：
+
+| | 本機版 | 公開網頁版 |
+|---|---|---|
+| 問答紀錄 | 所有紀錄共用 | 每位訪客只看得到自己的紀錄（依瀏覽器識別） |
+| AI 金鑰 | 可用 `env/.env` 或伺服器設定 | 只使用訪客在封面輸入的金鑰，絕不使用伺服器上的金鑰 |
+| 設定頁 | 可儲存 | 無法修改伺服器設定 |
+
+注意：Render 免費方案閒置約 15 分鐘會休眠，下次開啟需等待約 30～60 秒喚醒；且重新部署時資料庫會重置，紀錄不會永久保存。
+
+本機也能以公開模式測試：
+
+```bash
+python -m app.main --public
+```
+
 ### 選配：向量混合檢索
 
 ```bash
@@ -241,6 +268,7 @@ pip install ".[dense]"
 | `LIUYAO_DEFAULT_PROVIDER` | 首次啟動時的預設服務商 |
 | `LIUYAO_DATA_DIR` | 改用其他資料目錄（取代 `rag_db/`） |
 | `LIUYAO_SETTINGS_PATH` | 改用其他使用者設定檔 |
+| `LIUYAO_PUBLIC_MODE` | 設為 `1` 等同 `--public` |
 
 埠號決定順序：命令列 `--port` → `LIUYAO_PORT` → `env/user_settings.json` → 28107。
 
@@ -253,6 +281,7 @@ python -m app.main --port 28107 --host 127.0.0.1 --no-browser
 | `--port` | 指定埠號 |
 | `--host` | 監聽位址（預設 `127.0.0.1`，僅本機） |
 | `--no-browser` | 啟動後不自動開啟瀏覽器 |
+| `--public` | 公開模式：訪客各自的紀錄、只用訪客金鑰、不可改設定 |
 
 ## API 一覽
 
@@ -319,7 +348,7 @@ python rag_db/run_eval.py --mode online --provider groq --compare 3agent --cases
 - **檢索以詞彙為主**：預設 BM25 偶爾會命中干支曆表等僅字面相似的段落；模型會被要求說明引用的限制，但仍可能出現相關性不高的出處。
 - **部分教材尚未可用**：有些來源為影像型 PDF，需 OCR 後才能納入檢索。
 - **流派差異**：不同教材對同一規則的取法可能不同（例如旬空以日或月論），系統以呈現原文與標註分歧為主，不代替使用者判斷。
-- **僅限本機**：目前沒有帳號與多人機制，預設只綁定 `127.0.0.1`。
+- **沒有帳號系統**：公開網頁版以瀏覽器區分訪客，換瀏覽器或清除網站資料後就看不到先前的紀錄。
 
 ## 未來規劃
 

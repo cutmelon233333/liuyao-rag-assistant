@@ -98,10 +98,26 @@ function showToast(msg, kind = "ok") {
   setTimeout(() => el.remove(), 3600);
 }
 
+// 每個瀏覽器一組隨機訪客 ID：公開網頁版用來區分「我的紀錄」，本機版不影響
+const VISITOR_ID = (() => {
+  const make = () =>
+    (crypto.randomUUID ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`);
+  try {
+    let id = localStorage.getItem("liuyao_visitor_id");
+    if (!id || !/^[A-Za-z0-9-]{8,64}$/.test(id)) {
+      id = make();
+      localStorage.setItem("liuyao_visitor_id", id);
+    }
+    return id;
+  } catch {
+    return make(); // 無法使用 localStorage 時，本次分頁內有效
+  }
+})();
+
 async function apiJson(url, options = {}) {
   const res = await fetch(url, {
-    headers: { "Content-Type": "application/json", ...(options.headers || {}) },
     ...options,
+    headers: { "Content-Type": "application/json", "X-Visitor-Id": VISITOR_ID, ...(options.headers || {}) },
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
@@ -522,7 +538,11 @@ async function recognizeImage() {
   fd.append("question", $("q-input").value);
   fd.append("session_api_key", $("quick-api-key").value);
   try {
-    const res = await fetch("/api/chart/extract-image", { method: "POST", body: fd });
+    const res = await fetch("/api/chart/extract-image", {
+      method: "POST",
+      body: fd,
+      headers: { "X-Visitor-Id": VISITOR_ID },
+    });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.detail || `HTTP ${res.status}`);
     loadChart(data.chart, { fromImage: true });
@@ -676,7 +696,7 @@ function updateStatusStrip(boot) {
 async function refreshHistory() {
   try {
     const data = await apiJson("/api/history?limit=15");
-    $("history-count").textContent = String((data.db_stats || {}).query_history_count || data.items.length);
+    $("history-count").textContent = String(data.count ?? data.items.length);
     const tbody = $("history-tbody");
     tbody.innerHTML = "";
     if (!data.items.length) {
@@ -849,6 +869,14 @@ async function init() {
   state.bootstrap = boot;
   updateStatusStrip(boot);
   setupCover(boot);
+  if (boot.public_mode) {
+    // 公開網頁版：伺服器設定不開放修改，金鑰一律由訪客在封面自行輸入
+    $("btn-save-settings").disabled = true;
+    $("btn-save-settings").title = "公開網頁版無法修改伺服器設定";
+    $("cover-note").innerHTML =
+      "這是公開網頁版：金鑰只留在你的瀏覽器分頁，不會存到伺服器；其他訪客看不到你的問答紀錄。<br />" +
+      "免費取得：Google AI Studio（AIza…）或 Groq（gsk_…）。";
+  }
 
   // 前端偏好
   const savedMode = loadUiPref("mode", boot.settings.mode || "3agent");

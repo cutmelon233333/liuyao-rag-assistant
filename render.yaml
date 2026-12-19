@@ -1,0 +1,16 @@
+# Render 一鍵部署設定（公開網頁版）
+# 以公開模式啟動：訪客各自輸入金鑰、只看到自己的紀錄、無法修改伺服器設定。
+services:
+  - type: web
+    name: liuyao-rag-assistant
+    runtime: python
+    plan: free
+    buildCommand: pip install .
+    startCommand: python -m app.main --host 0.0.0.0 --port $PORT --no-browser --public
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: LIUYAO_PUBLIC_MODE
+        value: "1"

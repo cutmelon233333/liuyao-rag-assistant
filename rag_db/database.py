@@ -75,6 +75,19 @@ class LiuyaoDatabase:
                 );
                 """
             )
+            # 舊版資料庫沒有 visitor_id 欄位時自動補上（公開模式用來區分不同訪客的紀錄）
+            for table in ("query_history", "saved_charts"):
+                cols = {r["name"] for r in conn.execute(f"PRAGMA table_info({table})").fetchall()}
+                if "visitor_id" not in cols:
+                    conn.execute(f"ALTER TABLE {table} ADD COLUMN visitor_id TEXT")
+                conn.execute(f"CREATE INDEX IF NOT EXISTS idx_{table}_visitor ON {table}(visitor_id)")
+
+    @staticmethod
+    def _visitor_clause(visitor_id: str | None) -> tuple[str, tuple[Any, ...]]:
+        """產生依訪客過濾的 SQL 條件；visitor_id 為 None 時不過濾（本機模式）。"""
+        if visitor_id is None:
+            return "", ()
+        return " WHERE visitor_id = ?", (visitor_id,)
 
     def save_query_record(
         self,
@@ -91,6 +104,7 @@ class LiuyaoDatabase:
         final_answer: str,
         evidence: list[dict[str, Any]],
         steps: list[dict[str, Any]],
+        visitor_id: str | None = None,
     ) -> int:
         """寫入一筆問答紀錄，回傳新紀錄 ID。"""
         now = datetime.now(timezone.utc).isoformat()
@@ -100,8 +114,8 @@ class LiuyaoDatabase:
                 INSERT INTO query_history (
                     created_at, question, mode, provider, model, safety_category,
                     citation_ok, llm_calls, total_tokens, elapsed_sec,
-                    final_answer, evidence_json, steps_json
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    final_answer, evidence_json, steps_json, visitor_id
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     now,
@@ -117,22 +131,24 @@ class LiuyaoDatabase:
                     final_answer,
                     json.dumps(evidence, ensure_ascii=False),
                     json.dumps(steps, ensure_ascii=False),
+                    visitor_id,
                 ),
             )
             return int(cur.lastrowid or 0)
 
-    def list_query_history(self, limit: int = 20) -> list[dict[str, Any]]:
-        """依時間倒序列出最近的問答紀錄摘要。"""
+    def list_query_history(self, limit: int = 20, visitor_id: str | None = None) -> list[dict[str, Any]]:
+        """依時間倒序列出最近的問答紀錄摘要；指定 visitor_id 時只列該訪客的紀錄。"""
+        where, params = self._visitor_clause(visitor_id)
         with self._connect() as conn:
             rows = conn.execute(
-                """
+                f"""
                 SELECT id, created_at, question, mode, provider, model, safety_category,
                        citation_ok, llm_calls, total_tokens, elapsed_sec
-                FROM query_history
+                FROM query_history{where}
                 ORDER BY id DESC
                 LIMIT ?
                 """,
-                (int(limit),),
+                (*params, int(limit)),
             ).fetchall()
         return [
             {
@@ -151,11 +167,17 @@ class LiuyaoDatabase:
             for r in rows
         ]
 
-    def get_query_record(self, record_id: int) -> dict[str, Any] | None:
-        """取得單筆問答紀錄（含回答、引用與各階段紀錄）；不存在時回傳 None。"""
+    def count_query_history(self, visitor_id: str | None = None) -> int:
+        """問答紀錄筆數；指定 visitor_id 時只計算該訪客的紀錄。"""
+        where, params = self._visitor_clause(visitor_id)
+        with self._connect() as conn:
+            return int(conn.execute(f"SELECT COUNT(*) FROM query_history{where}", params).fetchone()[0])
+
+    def get_query_record(self, record_id: int, visitor_id: str | None = None) -> dict[str, Any] | None:
+        """取得單筆問答紀錄（含回答、引用與各階段紀錄）；不存在或不屬於該訪客時回傳 None。"""
         with self._connect() as conn:
             row = conn.execute("SELECT * FROM query_history WHERE id = ?", (int(record_id),)).fetchone()
-        if row is None:
+        if row is None or (visitor_id is not None and row["visitor_id"] != visitor_id):
             return None
         return {
             "id": row["id"],
@@ -174,20 +196,33 @@ class LiuyaoDatabase:
             "steps": json.loads(row["steps_json"]),
         }
 
-    def delete_query_record(self, record_id: int) -> bool:
-        """刪除單筆問答紀錄，回傳是否有刪到資料。"""
+    def delete_query_record(self, record_id: int, visitor_id: str | None = None) -> bool:
+        """刪除單筆問答紀錄，回傳是否有刪到資料；指定 visitor_id 時只能刪除自己的紀錄。"""
         with self._connect() as conn:
-            cur = conn.execute("DELETE FROM query_history WHERE id = ?", (int(record_id),))
+            if visitor_id is None:
+                cur = conn.execute("DELETE FROM query_history WHERE id = ?", (int(record_id),))
+            else:
+                cur = conn.execute(
+                    "DELETE FROM query_history WHERE id = ? AND visitor_id = ?", (int(record_id), visitor_id)
+                )
             return cur.rowcount > 0
 
-    def save_chart(self, *, title: str, raw_text: str, chart_dict: dict[str, Any], confirmed: bool) -> int:
+    def save_chart(
+        self,
+        *,
+        title: str,
+        raw_text: str,
+        chart_dict: dict[str, Any],
+        confirmed: bool,
+        visitor_id: str | None = None,
+    ) -> int:
         """儲存一份排盤，回傳新紀錄 ID。"""
         now = datetime.now(timezone.utc).isoformat()
         with self._connect() as conn:
             cur = conn.execute(
                 """
-                INSERT INTO saved_charts (created_at, title, raw_text, chart_json, confirmed)
-                VALUES (?, ?, ?, ?, ?)
+                INSERT INTO saved_charts (created_at, title, raw_text, chart_json, confirmed, visitor_id)
+                VALUES (?, ?, ?, ?, ?, ?)
                 """,
                 (
                     now,
@@ -195,16 +230,19 @@ class LiuyaoDatabase:
                     raw_text,
                     json.dumps(chart_dict, ensure_ascii=False),
                     1 if confirmed else 0,
+                    visitor_id,
                 ),
             )
             return int(cur.lastrowid or 0)
 
-    def list_saved_charts(self, limit: int = 20) -> list[dict[str, Any]]:
-        """列出最近儲存的排盤。"""
+    def list_saved_charts(self, limit: int = 20, visitor_id: str | None = None) -> list[dict[str, Any]]:
+        """列出最近儲存的排盤；指定 visitor_id 時只列該訪客的排盤。"""
+        where, params = self._visitor_clause(visitor_id)
         with self._connect() as conn:
             rows = conn.execute(
-                "SELECT id, created_at, title, raw_text, chart_json, confirmed FROM saved_charts ORDER BY id DESC LIMIT ?",
-                (int(limit),),
+                f"SELECT id, created_at, title, raw_text, chart_json, confirmed FROM saved_charts{where} "
+                "ORDER BY id DESC LIMIT ?",
+                (*params, int(limit)),
             ).fetchall()
         return [
             {
