@@ -1,0 +1,24 @@
+# 金鑰與個人設定
+env/.env
+.env
+env/user_settings.json
+
+# 執行期資料（問答紀錄、上傳截圖、評測報告、向量快取）
+rag_db/storage/
+rag_db/reports/
+rag_db/bge_cache/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+
+# 編輯器與系統
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,1016 @@
+[
+  {
+    "source_id": "S001-357446dfd8",
+    "name": "中国术数基础知识考核.pdf",
+    "source_path": "07_原始教材/06_考核題目/中国术数基础知识考核.pdf",
+    "category": "evaluation",
+    "size_bytes": 322000,
+    "sha256": "357446dfd81cf229cccb8a2327b7fbba3733012031f38b841a2bb20360d54392",
+    "format": "pdf",
+    "status": "部分/全部頁面可提取文字；考題不加入RAG檢索",
+    "pages": 20,
+    "searchable_pages": 20,
+    "chunks": 0,
+    "roles": [
+      "Agent5:僅供人工作答評測，不進入知識索引"
+    ],
+    "duplicate_of": null,
+    "warnings": [],
+    "text_quality": "usable"
+  },
+  {
+    "source_id": "S002-ecb8f911c2",
+    "name": "象数六爻.pdf",
+    "source_path": "07_原始教材/01_基礎理論/象数六爻.pdf",
+    "category": "foundation",
+    "size_bytes": 7673946,
+    "sha256": "ecb8f911c2de22a46fcb500fb03fcc600077ad8128e3f40869c4dce118598101",
+    "format": "pdf",
+    "status": "部分/全部頁面可提取文字",
+    "pages": 190,
+    "searchable_pages": 184,
+    "chunks": 228,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [],
+    "text_quality": "usable"
+  },
+  {
+    "source_id": "S003-d94ae5743e",
+    "name": "六神+六亲(1).txt",
+    "source_path": "07_原始教材/02_術語辭典/六神+六亲(1).txt",
+    "category": "dictionary",
+    "size_bytes": 11121,
+    "sha256": "d94ae5743e99b43bcd516fa204619a587af25e055635ccb29b4c36d91b899498",
+    "format": "txt",
+    "status": "TXT 已轉為UTF-8索引；原始檔未修改",
+    "pages": null,
+    "searchable_pages": 0,
+    "chunks": 5,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [],
+    "encoding_detected": "utf_8"
+  },
+  {
+    "source_id": "S004-2bba376e35",
+    "name": "梦授六爻.doc",
+    "source_path": "07_原始教材/05_延伸參考/梦授六爻.doc",
+    "category": "supplementary",
+    "size_bytes": 230400,
+    "sha256": "2bba376e351ca49ee2da6e97a80cc0830f3a0bf6767059513a40a3d073edcfdf",
+    "format": "doc",
+    "status": "DOC 已提取文字",
+    "pages": null,
+    "searchable_pages": 0,
+    "chunks": 6,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": []
+  },
+  {
+    "source_id": "S005-640ec62936",
+    "name": "六爻古籍合集：[增删卜易][卜筮正宗][卜筮大全][易林补遗][易冒][易隐][火珠林].pdf",
+    "source_path": "07_原始教材/03_古籍原文/六爻古籍合集：[增删卜易][卜筮正宗][卜筮大全][易林补遗][易冒][易隐][火珠林].pdf",
+    "category": "classics",
+    "size_bytes": 15017503,
+    "sha256": "640ec6293667d25d2a9c84aa53dcd6b976d7c3330414fdb1945c5fa42dc44d62",
+    "format": "pdf",
+    "status": "文字映射可疑：保留原檔，待取得可靠文字或OCR後再索引",
+    "pages": 1517,
+    "searchable_pages": 0,
+    "chunks": 0,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [
+      "PDF 字型映射造成大量不正常字，暫不加入索引，禁止自動修字"
+    ],
+    "text_quality": "unreliable_pdf_font_mapping"
+  },
+  {
+    "source_id": "S006-32720aff57",
+    "name": "六爻阳宅风水断解讲义(1).doc",
+    "source_path": "07_原始教材/05_延伸參考/六爻阳宅风水断解讲义(1).doc",
+    "category": "supplementary",
+    "size_bytes": 158720,
+    "sha256": "32720aff573f9ceab2ea0b8dd538ac2bb7d2e80ee82b1e087b3cbd2164dab3cf",
+    "format": "doc",
+    "status": "DOC 已提取文字",
+    "pages": null,
+    "searchable_pages": 0,
+    "chunks": 41,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": []
+  },
+  {
+    "source_id": "S007-aee3b6e189",
+    "name": "张成达六爻通灵感应断(1).pdf",
+    "source_path": "07_原始教材/05_延伸參考/张成达六爻通灵感应断(1).pdf",
+    "category": "supplementary",
+    "size_bytes": 7721651,
+    "sha256": "aee3b6e189946c284f738f430436baad618fdb9f34c12666bcd9ed7ba97f432b",
+    "format": "pdf",
+    "status": "影像型PDF：等待OCR",
+    "pages": 328,
+    "searchable_pages": 0,
+    "chunks": 0,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [
+      "大量頁面缺少可提取文字，OCR待補"
+    ],
+    "text_quality": "usable"
+  },
+  {
+    "source_id": "S008-18b262ba23",
+    "name": "徐伟刚-智者乐水-六爻现代预测精典(1).pdf",
+    "source_path": "07_原始教材/04_案例分析/徐伟刚-智者乐水-六爻现代预测精典(1).pdf",
+    "category": "examples",
+    "size_bytes": 18493426,
+    "sha256": "18b262ba239bccd0118f8b31f013d965380ba032a053c11319284764df37ed47",
+    "format": "pdf",
+    "status": "影像型PDF：等待OCR",
+    "pages": 238,
+    "searchable_pages": 0,
+    "chunks": 0,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [
+      "大量頁面缺少可提取文字，OCR待補"
+    ],
+    "text_quality": "usable"
+  },
+  {
+    "source_id": "S009-b30da2e872",
+    "name": "六爻预测自修宝典(1).pdf",
+    "source_path": "07_原始教材/04_案例分析/六爻预测自修宝典(1).pdf",
+    "category": "examples",
+    "size_bytes": 1245106,
+    "sha256": "b30da2e872f22a18c9a84b1dd3c915c99c9bbdbeca52383452c99d883fc227b1",
+    "format": "pdf",
+    "status": "部分/全部頁面可提取文字",
+    "pages": 83,
+    "searchable_pages": 83,
+    "chunks": 154,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [],
+    "text_quality": "usable"
+  },
+  {
+    "source_id": "S010-de9ae1295f",
+    "name": "六爻解卦秘法（不可外传).docx",
+    "source_path": "07_原始教材/05_延伸參考/六爻解卦秘法（不可外传).docx",
+    "category": "supplementary",
+    "size_bytes": 11126,
+    "sha256": "de9ae1295f65b0fb64047c803ca61cf63497df379af3054c9ace96fda29e3e71",
+    "format": "docx",
+    "status": "保留原文；無可用文字片段，需人工檢查或擷取",
+    "pages": null,
+    "searchable_pages": 0,
+    "chunks": 0,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [
+      "文件文字量低或無法提取，索引暫不包含此檔"
+    ]
+  },
+  {
+    "source_id": "S011-5ced8ade5c",
+    "name": "天干地支象意(1).txt",
+    "source_path": "07_原始教材/02_術語辭典/天干地支象意(1).txt",
+    "category": "dictionary",
+    "size_bytes": 83422,
+    "sha256": "5ced8ade5c54d33312c8e1d1a952cc4797afd18b080d36d3c833b7b8b555d519",
+    "format": "txt",
+    "status": "TXT 已轉為UTF-8索引；原始檔未修改",
+    "pages": null,
+    "searchable_pages": 0,
+    "chunks": 37,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [],
+    "encoding_detected": "utf_8"
+  },
+  {
+    "source_id": "S012-02ae584ac6",
+    "name": "六爻古籍经典合集 (易隐 易冒 易林卜疑 断易天机) (Z-Library).pdf",
+    "source_path": "07_原始教材/03_古籍原文/六爻古籍经典合集 (易隐 易冒 易林卜疑 断易天机) (Z-Library).pdf",
+    "category": "classics",
+    "size_bytes": 10570036,
+    "sha256": "02ae584ac6d1658c5b910642b92b7b73d042988eda73a78aa72f350f16a510e2",
+    "format": "pdf",
+    "status": "文字映射可疑：保留原檔，待取得可靠文字或OCR後再索引",
+    "pages": 1517,
+    "searchable_pages": 0,
+    "chunks": 0,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [
+      "PDF 字型映射造成大量不正常字，暫不加入索引，禁止自動修字"
+    ],
+    "text_quality": "unreliable_pdf_font_mapping"
+  },
+  {
+    "source_id": "S013-5ce7b1fd04",
+    "name": "易学大辞典_10230957.pdf",
+    "source_path": "07_原始教材/02_術語辭典/易学大辞典_10230957.pdf",
+    "category": "dictionary",
+    "size_bytes": 63865795,
+    "sha256": "5ce7b1fd04cbefcfc44f41e3910cb9a6da7f7f82842995dc0ddab7e7f6edbb96",
+    "format": "pdf",
+    "status": "部分/全部頁面可提取文字",
+    "pages": 1111,
+    "searchable_pages": 1,
+    "chunks": 1,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [
+      "大量頁面缺少可提取文字，OCR待補"
+    ],
+    "text_quality": "usable"
+  },
+  {
+    "source_id": "S014-ca3704e60e",
+    "name": "增删卜易卦例小成图复课.pdf",
+    "source_path": "07_原始教材/03_古籍原文/增删卜易卦例小成图复课.pdf",
+    "category": "classics",
+    "size_bytes": 1493473,
+    "sha256": "ca3704e60e0a39af13720a4babab60c6ed39208993f7b28be4a74f35c26741e5",
+    "format": "pdf",
+    "status": "部分/全部頁面可提取文字",
+    "pages": 198,
+    "searchable_pages": 198,
+    "chunks": 228,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [],
+    "text_quality": "usable"
+  },
+  {
+    "source_id": "S015-f92642f82b",
+    "name": "六爻卦宫掌绝.docx",
+    "source_path": "07_原始教材/01_基礎理論/六爻卦宫掌绝.docx",
+    "category": "foundation",
+    "size_bytes": 2565365,
+    "sha256": "f92642f82b896758f851570f77eccfa927c0008d9ec0dbe87d23cfcbae9f8e2d",
+    "format": "docx",
+    "status": "DOCX 已提取文字",
+    "pages": null,
+    "searchable_pages": 0,
+    "chunks": 1,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": []
+  },
+  {
+    "source_id": "S016-49f279c5d7",
+    "name": "王虎应-浅谈六爻太极裂变.doc",
+    "source_path": "07_原始教材/05_延伸參考/王虎应-浅谈六爻太极裂变.doc",
+    "category": "supplementary",
+    "size_bytes": 288256,
+    "sha256": "49f279c5d781e7b526940e1f937ca5a7088ba32e9884f1af86b59e183cca6ef9",
+    "format": "doc",
+    "status": "DOC 已提取文字",
+    "pages": null,
+    "searchable_pages": 0,
+    "chunks": 94,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": []
+  },
+  {
+    "source_id": "S017-ece72dec40",
+    "name": "二十八宿總論.pdf",
+    "source_path": "07_原始教材/05_延伸參考/二十八宿總論.pdf",
+    "category": "supplementary",
+    "size_bytes": 13774839,
+    "sha256": "ece72dec40f2e94a07f45ea9db0b3262033424c879b5a28d108c5514c8909fc6",
+    "format": "pdf",
+    "status": "影像型PDF：等待OCR",
+    "pages": 248,
+    "searchable_pages": 0,
+    "chunks": 0,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [
+      "大量頁面缺少可提取文字，OCR待補"
+    ],
+    "text_quality": "usable"
+  },
+  {
+    "source_id": "S018-31fc7f6604",
+    "name": "二十八星宿补充资料.pdf",
+    "source_path": "07_原始教材/05_延伸參考/二十八星宿补充资料.pdf",
+    "category": "supplementary",
+    "size_bytes": 387258,
+    "sha256": "31fc7f660440f2f3243cbed084ce254160e3c724fc1b2999e4f92a879c5d7297",
+    "format": "pdf",
+    "status": "部分/全部頁面可提取文字",
+    "pages": 34,
+    "searchable_pages": 34,
+    "chunks": 46,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [],
+    "text_quality": "usable"
+  },
+  {
+    "source_id": "S019-8b7a234866",
+    "name": "黄金策-明-刘基.txt",
+    "source_path": "07_原始教材/03_古籍原文/黄金策-明-刘基.txt",
+    "category": "classics",
+    "size_bytes": 206378,
+    "sha256": "8b7a23486620a7c6e066b785dd2d1464e839329b5788ea0d28605e4d89481ebc",
+    "format": "txt",
+    "status": "TXT 已轉為UTF-8索引；原始檔未修改",
+    "pages": null,
+    "searchable_pages": 0,
+    "chunks": 133,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [],
+    "encoding_detected": "gb18030"
+  },
+  {
+    "source_id": "S020-0407fe1fa0",
+    "name": "青衣易门著 六爻星宿预测学178页 (1).pdf",
+    "source_path": "07_原始教材/05_延伸參考/青衣易门著 六爻星宿预测学178页 (1).pdf",
+    "category": "supplementary",
+    "size_bytes": 26554462,
+    "sha256": "0407fe1fa024a25843088374e497a696d93114fc371d5a14ccf4c978d4ded8fe",
+    "format": "pdf",
+    "status": "影像型PDF：等待OCR",
+    "pages": 178,
+    "searchable_pages": 0,
+    "chunks": 0,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [
+      "大量頁面缺少可提取文字，OCR待補"
+    ],
+    "text_quality": "usable"
+  },
+  {
+    "source_id": "S021-ff7d8a0527",
+    "name": "筮府珠林（卷十二）孕子窥秘 (楠溪上堡居士).pdf",
+    "source_path": "07_原始教材/05_延伸參考/筮府珠林（卷十二）孕子窥秘 (楠溪上堡居士).pdf",
+    "category": "supplementary",
+    "size_bytes": 49182198,
+    "sha256": "ff7d8a05274e140553f1fbb68577988e240037732a59313fbf9aaa1f48e0c74b",
+    "format": "pdf",
+    "status": "影像型PDF：等待OCR",
+    "pages": 48,
+    "searchable_pages": 0,
+    "chunks": 0,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [
+      "大量頁面缺少可提取文字，OCR待補"
+    ],
+    "text_quality": "usable"
+  },
+  {
+    "source_id": "S022-e89a9bb130",
+    "name": "煜璨六爻 (2).pdf",
+    "source_path": "07_原始教材/05_延伸參考/煜璨六爻 (2).pdf",
+    "category": "supplementary",
+    "size_bytes": 12791082,
+    "sha256": "e89a9bb13078b6dc5636a41c2c294b26342c40c1f3c7d2922528ad52875a7e21",
+    "format": "pdf",
+    "status": "影像型PDF：等待OCR",
+    "pages": 140,
+    "searchable_pages": 0,
+    "chunks": 0,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [
+      "大量頁面缺少可提取文字，OCR待補"
+    ],
+    "text_quality": "usable"
+  },
+  {
+    "source_id": "S023-91ecd1eddf",
+    "name": "蒋顺仁《卦技新断八十一法》367页.pdf",
+    "source_path": "07_原始教材/05_延伸參考/蒋顺仁《卦技新断八十一法》367页.pdf",
+    "category": "supplementary",
+    "size_bytes": 11554634,
+    "sha256": "91ecd1eddf0ea52caea877df801c198b39f9e3236d46e87f6836aa167331b7c0",
+    "format": "pdf",
+    "status": "影像型PDF：等待OCR",
+    "pages": 382,
+    "searchable_pages": 0,
+    "chunks": 0,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [
+      "大量頁面缺少可提取文字，OCR待補"
+    ],
+    "text_quality": "usable"
+  },
+  {
+    "source_id": "S024-d71bd9130f",
+    "name": "飞龙十三九变爻——正宗原本 (1).docx",
+    "source_path": "07_原始教材/05_延伸參考/飞龙十三九变爻——正宗原本 (1).docx",
+    "category": "supplementary",
+    "size_bytes": 23453,
+    "sha256": "d71bd9130f0c678ccb0bb7160d8ad89ac0f607270cb2ff6d82a01d249d0ced52",
+    "format": "docx",
+    "status": "DOCX 已提取文字",
+    "pages": null,
+    "searchable_pages": 0,
+    "chunks": 2,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": []
+  },
+  {
+    "source_id": "S025-c9add55dea",
+    "name": "基础篇（标准版） (1).pdf",
+    "source_path": "07_原始教材/01_基礎理論/基础篇（标准版） (1).pdf",
+    "category": "foundation",
+    "size_bytes": 2120400,
+    "sha256": "c9add55deadbfc050e47e28e8127d8519abb8de323793c19cf1a031bf0430d0c",
+    "format": "pdf",
+    "status": "部分/全部頁面可提取文字",
+    "pages": 242,
+    "searchable_pages": 240,
+    "chunks": 242,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [],
+    "text_quality": "usable"
+  },
+  {
+    "source_id": "S026-5096d94610",
+    "name": "黄金策-明-刘基-【修真图书馆】.txt",
+    "source_path": "07_原始教材/03_古籍原文/黄金策-明-刘基-【修真图书馆】.txt",
+    "category": "classics",
+    "size_bytes": 206369,
+    "sha256": "5096d946106f0a5b1e8b44b97212e9255e0b406f13d6d617a34ac2585e90d556",
+    "format": "txt",
+    "status": "原始資料保留；文本去除空白後與其他來源完全一致，排除重複索引",
+    "pages": null,
+    "searchable_pages": 0,
+    "chunks": 0,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [
+      "兩份原文均保存；避免同文重複檢索影響相關性"
+    ],
+    "encoding_detected": "gb18030",
+    "content_duplicate_of": "S019-8b7a234866"
+  },
+  {
+    "source_id": "S027-0407fe1fa0",
+    "name": "青衣易门著 六爻星宿预测学178页.pdf",
+    "source_path": "07_原始教材/05_延伸參考/青衣易门著 六爻星宿预测学178页.pdf",
+    "category": "supplementary",
+    "size_bytes": 26554462,
+    "sha256": "0407fe1fa024a25843088374e497a696d93114fc371d5a14ccf4c978d4ded8fe",
+    "format": "pdf",
+    "status": "source_preserved",
+    "pages": 178,
+    "searchable_pages": 0,
+    "chunks": 0,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": "S020-0407fe1fa0",
+    "warnings": [
+      "相同位元組內容已保留原始副本，不重複建立檢索索引"
+    ],
+    "text_quality": "usable"
+  },
+  {
+    "source_id": "S028-8268088772",
+    "name": "理法篇（标准版） (1).pdf",
+    "source_path": "07_原始教材/01_基礎理論/理法篇（标准版） (1).pdf",
+    "category": "foundation",
+    "size_bytes": 1462927,
+    "sha256": "82680887724962af79edd99e62ecc8ea45e4d811d6b7be578584bcab4b185351",
+    "format": "pdf",
+    "status": "部分/全部頁面可提取文字",
+    "pages": 250,
+    "searchable_pages": 249,
+    "chunks": 251,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [],
+    "text_quality": "usable"
+  },
+  {
+    "source_id": "S029-04352490f8",
+    "name": "增删卜易  最新新编白话版  下.zip",
+    "source_path": "07_原始教材/03_古籍原文/增删卜易  最新新编白话版  下.zip",
+    "category": "classics",
+    "size_bytes": 89556877,
+    "sha256": "04352490f8ef6e065d84d78152d6de021d824fd30bb7c2e7c97959813376768e",
+    "format": "zip",
+    "status": "內層壓縮包已完整保留，內部PDF需要單獨OCR評估",
+    "pages": null,
+    "searchable_pages": 0,
+    "chunks": 0,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [],
+    "nested_files": [
+      {
+        "name": "增删卜易  最新新编白话版  下.pdf",
+        "size_bytes": 105845513
+      }
+    ]
+  },
+  {
+    "source_id": "S030-434e29436f",
+    "name": "01铁翼凤凰整理之六爻求财章.pdf",
+    "source_path": "07_原始教材/04_案例分析/01铁翼凤凰整理之六爻求财章.pdf",
+    "category": "examples",
+    "size_bytes": 6785020,
+    "sha256": "434e29436f2c78105106f346d3f8dba87a49eb0bf528bf0e1e2017dca00848d1",
+    "format": "pdf",
+    "status": "影像型PDF：等待OCR",
+    "pages": 57,
+    "searchable_pages": 0,
+    "chunks": 0,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [
+      "大量頁面缺少可提取文字，OCR待補"
+    ],
+    "text_quality": "usable"
+  },
+  {
+    "source_id": "S031-7b78c8b163",
+    "name": "六爻疑惑指迷（王虎应）.pdf",
+    "source_path": "07_原始教材/05_延伸參考/六爻疑惑指迷（王虎应）.pdf",
+    "category": "supplementary",
+    "size_bytes": 4995625,
+    "sha256": "7b78c8b1632e0c683f7648872b35bf2d2bd5588df7bebbcad4ac86e6d14581ce",
+    "format": "pdf",
+    "status": "影像型PDF：等待OCR",
+    "pages": 129,
+    "searchable_pages": 0,
+    "chunks": 0,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [
+      "大量頁面缺少可提取文字，OCR待補"
+    ],
+    "text_quality": "usable"
+  },
+  {
+    "source_id": "S032-12ccc1b31b",
+    "name": "03铁翼凤凰整理之六爻婚姻章.pdf",
+    "source_path": "07_原始教材/04_案例分析/03铁翼凤凰整理之六爻婚姻章.pdf",
+    "category": "examples",
+    "size_bytes": 3658766,
+    "sha256": "12ccc1b31bc2d857a9340a704ec3a8380784d79e1333b97a5fe66139396e99af",
+    "format": "pdf",
+    "status": "影像型PDF：等待OCR",
+    "pages": 31,
+    "searchable_pages": 0,
+    "chunks": 0,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [
+      "大量頁面缺少可提取文字，OCR待補"
+    ],
+    "text_quality": "usable"
+  },
+  {
+    "source_id": "S033-9cf18db243",
+    "name": "增删卜易  最新新编白话版  上.zip",
+    "source_path": "07_原始教材/03_古籍原文/增删卜易  最新新编白话版  上.zip",
+    "category": "classics",
+    "size_bytes": 39880330,
+    "sha256": "9cf18db2438c2ea87b22038bad5d60f70950f860267101c5f47e8ae913050388",
+    "format": "zip",
+    "status": "內層壓縮包已完整保留，內部PDF需要單獨OCR評估",
+    "pages": null,
+    "searchable_pages": 0,
+    "chunks": 0,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [],
+    "nested_files": [
+      {
+        "name": "增删卜易  最新新编白话版  上.pdf",
+        "size_bytes": 50701154
+      }
+    ]
+  },
+  {
+    "source_id": "S034-96ea6aa9f9",
+    "name": "命犯血光之灾如何化解.pdf",
+    "source_path": "07_原始教材/05_延伸參考/命犯血光之灾如何化解.pdf",
+    "category": "supplementary",
+    "size_bytes": 201318,
+    "sha256": "96ea6aa9f97910efe73d08a862637d83257f5095be37ffe3e1318a760e1fc60e",
+    "format": "pdf",
+    "status": "部分/全部頁面可提取文字",
+    "pages": 3,
+    "searchable_pages": 3,
+    "chunks": 3,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [],
+    "text_quality": "usable"
+  },
+  {
+    "source_id": "S035-323debd9b9",
+    "name": "玄综易学-婚姻不顺化解.pdf",
+    "source_path": "07_原始教材/05_延伸參考/玄综易学-婚姻不顺化解.pdf",
+    "category": "supplementary",
+    "size_bytes": 169423,
+    "sha256": "323debd9b9dadfda9beae1e8de633158543f24ebb03e1b47eb30e95667bc464e",
+    "format": "pdf",
+    "status": "部分/全部頁面可提取文字",
+    "pages": 3,
+    "searchable_pages": 3,
+    "chunks": 3,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [],
+    "text_quality": "usable"
+  },
+  {
+    "source_id": "S036-50d22797ec",
+    "name": "一卦多斷卦例技法精解.pdf",
+    "source_path": "07_原始教材/04_案例分析/一卦多斷卦例技法精解.pdf",
+    "category": "examples",
+    "size_bytes": 11563548,
+    "sha256": "50d22797ece7c682816266fab5cf921d6460a59f2d9b864622c5b704c64579ef",
+    "format": "pdf",
+    "status": "部分/全部頁面可提取文字",
+    "pages": 384,
+    "searchable_pages": 384,
+    "chunks": 384,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [],
+    "text_quality": "usable"
+  },
+  {
+    "source_id": "S037-7d3f53e312",
+    "name": "萧吉-五行大义.pdf",
+    "source_path": "07_原始教材/03_古籍原文/萧吉-五行大义.pdf",
+    "category": "classics",
+    "size_bytes": 29254314,
+    "sha256": "7d3f53e3123062823366abc7a02b16f0d200c52aeb5018e5da29b53718ebeaca",
+    "format": "pdf",
+    "status": "影像型PDF：等待OCR",
+    "pages": 403,
+    "searchable_pages": 0,
+    "chunks": 0,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [
+      "大量頁面缺少可提取文字，OCR待補"
+    ],
+    "text_quality": "usable"
+  },
+  {
+    "source_id": "S038-54d7510caa",
+    "name": "六爻象衍心法【玄丞】 (1).pdf",
+    "source_path": "07_原始教材/05_延伸參考/六爻象衍心法【玄丞】 (1).pdf",
+    "category": "supplementary",
+    "size_bytes": 888900,
+    "sha256": "54d7510caa4ead20dd7200e4b6a5a8f4d2307fb7a5c417e9d2b7e38777071f01",
+    "format": "pdf",
+    "status": "部分/全部頁面可提取文字",
+    "pages": 19,
+    "searchable_pages": 18,
+    "chunks": 18,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [],
+    "text_quality": "usable"
+  },
+  {
+    "source_id": "S039-109c7a026b",
+    "name": "六爻风水爻位论.doc",
+    "source_path": "07_原始教材/05_延伸參考/六爻风水爻位论.doc",
+    "category": "supplementary",
+    "size_bytes": 28200,
+    "sha256": "109c7a026b1c85ef43fa0b92438bb89f06c600aaf75738b86ae99f026ae43fb7",
+    "format": "doc",
+    "status": "保留原文；無可用文字片段，需人工檢查或擷取",
+    "pages": null,
+    "searchable_pages": 0,
+    "chunks": 0,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [
+      "/tmp/tmpt1agtv06.doc is not a Word Document.\n",
+      "文件文字量低或無法提取，索引暫不包含此檔"
+    ]
+  },
+  {
+    "source_id": "S040-6b8e13e83f",
+    "name": "尚秉和  《周易古筮考通解》.pdf",
+    "source_path": "07_原始教材/03_古籍原文/尚秉和  《周易古筮考通解》.pdf",
+    "category": "classics",
+    "size_bytes": 11820895,
+    "sha256": "6b8e13e83ffd5f1428fe3101829cbe6c141f896dd39d2350f512374b7d07e1ca",
+    "format": "pdf",
+    "status": "影像型PDF：等待OCR",
+    "pages": 379,
+    "searchable_pages": 0,
+    "chunks": 0,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [
+      "大量頁面缺少可提取文字，OCR待補"
+    ],
+    "text_quality": "usable"
+  },
+  {
+    "source_id": "S041-892be53e45",
+    "name": "六爻心源（云飛） (1).pdf",
+    "source_path": "07_原始教材/05_延伸參考/六爻心源（云飛） (1).pdf",
+    "category": "supplementary",
+    "size_bytes": 21786979,
+    "sha256": "892be53e45485d97ffc316e08f45271d6b8b11b5a378a6ffe19860f7b5c6bfad",
+    "format": "pdf",
+    "status": "部分/全部頁面可提取文字",
+    "pages": 428,
+    "searchable_pages": 12,
+    "chunks": 12,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [
+      "大量頁面缺少可提取文字，OCR待補"
+    ],
+    "text_quality": "usable"
+  },
+  {
+    "source_id": "S042-d17c2660ec",
+    "name": "周易古筮考.pdf",
+    "source_path": "07_原始教材/03_古籍原文/周易古筮考.pdf",
+    "category": "classics",
+    "size_bytes": 34875675,
+    "sha256": "d17c2660ecec4de07bac53015dee19dec5970193cef089f692ace2c1b7aeeee5",
+    "format": "pdf",
+    "status": "影像型PDF：等待OCR",
+    "pages": 367,
+    "searchable_pages": 0,
+    "chunks": 0,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [
+      "大量頁面缺少可提取文字，OCR待補"
+    ],
+    "text_quality": "usable"
+  },
+  {
+    "source_id": "S043-97bee9dac3",
+    "name": "六爻迷途指路.pdf",
+    "source_path": "07_原始教材/05_延伸參考/六爻迷途指路.pdf",
+    "category": "supplementary",
+    "size_bytes": 14180720,
+    "sha256": "97bee9dac3ee17517d20e9f1983e33d3cef98dbf6f8bc309bdec2ecd5eb4331c",
+    "format": "pdf",
+    "status": "部分/全部頁面可提取文字",
+    "pages": 315,
+    "searchable_pages": 315,
+    "chunks": 336,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": null,
+    "warnings": [],
+    "text_quality": "usable"
+  },
+  {
+    "source_id": "S044-892be53e45",
+    "name": "六爻心源（云飛）.pdf",
+    "source_path": "07_原始教材/05_延伸參考/六爻心源（云飛）.pdf",
+    "category": "supplementary",
+    "size_bytes": 21786979,
+    "sha256": "892be53e45485d97ffc316e08f45271d6b8b11b5a378a6ffe19860f7b5c6bfad",
+    "format": "pdf",
+    "status": "source_preserved",
+    "pages": 428,
+    "searchable_pages": 0,
+    "chunks": 0,
+    "roles": [
+      "Agent2:建庫/取證",
+      "Agent3:按題目引用",
+      "Agent4:反證/尋找缺漏",
+      "Agent5:交叉核對證據"
+    ],
+    "duplicate_of": "S041-892be53e45",
+    "warnings": [
+      "相同位元組內容已保留原始副本，不重複建立檢索索引"
+    ],
+    "text_quality": "usable"
+  }
+]

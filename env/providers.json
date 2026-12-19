@@ -1,0 +1,121 @@
+{
+  "offline": {
+    "label": "離線證據彙整模式（免 API Key・零花費）",
+    "protocol": "offline",
+    "base_url": "",
+    "default_text_model": "offline-deterministic",
+    "default_vision_model": "offline-sample-parser",
+    "text_model_fallbacks": ["offline-deterministic"],
+    "vision_model_fallbacks": ["offline-sample-parser"],
+    "env_key": "",
+    "token_note": "純本地 BM25 檢索與確定性規則計算，不消耗任何線上 Token。"
+  },
+  "gemini": {
+    "label": "Google AI Studio（建議 AIza 金鑰・原生多模態）",
+    "protocol": "openai_compat",
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+    "default_text_model": "gemini-3.5-flash-lite",
+    "default_vision_model": "gemini-3.5-flash-lite",
+    "text_model_fallbacks": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.1-flash-lite",
+      "gemini-2.5-flash-lite",
+      "gemini-flash-lite-latest",
+      "gemini-3-flash-preview",
+      "gemini-flash-latest"
+    ],
+    "vision_model_fallbacks": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.1-flash-lite",
+      "gemini-2.5-flash-lite",
+      "gemini-flash-lite-latest",
+      "gemini-3-flash-preview",
+      "gemini-flash-latest"
+    ],
+    "env_key": "GEMINI_API_KEY",
+    "token_note": "推薦使用 Flash-Lite 系列：繁中與古文能力穩、預設低思考額外開銷、最省 Token；注意與 Groq 模型名稱不互通。"
+  },
+  "groq": {
+    "label": "Groq Free API（gsk_ 金鑰・極速文字＋視覺）",
+    "protocol": "openai_compat",
+    "base_url": "https://api.groq.com/openai/v1",
+    "default_text_model": "qwen/qwen3.8-27b",
+    "default_vision_model": "qwen/qwen3.8-27b",
+    "text_model_fallbacks": [
+      "qwen/qwen3.8-27b",
+      "openai/gpt-oss-20b",
+      "openai/gpt-oss-120b"
+    ],
+    "vision_model_fallbacks": [
+      "qwen/qwen3.8-27b"
+    ],
+    "env_key": "GROQ_API_KEY",
+    "token_note": "實測最省 Token 且中文六爻最準確為 qwen/qwen3.8-27b（支援文字與看圖，自動關閉隱藏思考以省 Token）；備援為 openai/gpt-oss-20b / 120b。"
+  },
+  "vertex_express": {
+    "label": "Google Vertex AI Express（需 GCP 專案已啟用 aiplatform）",
+    "protocol": "vertex_express",
+    "base_url": "https://aiplatform.googleapis.com/v1/publishers/google/models",
+    "default_text_model": "gemini-2.5-flash-lite",
+    "default_vision_model": "gemini-2.5-flash-lite",
+    "text_model_fallbacks": ["gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-2.0-flash"],
+    "vision_model_fallbacks": ["gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-2.0-flash"],
+    "env_key": "VERTEX_API_KEY",
+    "token_note": "僅適用於已在 Google Cloud 啟用 Vertex AI API 的專案。"
+  },
+  "openai": {
+    "label": "OpenAI 官方",
+    "protocol": "openai_compat",
+    "base_url": "https://api.openai.com/v1",
+    "default_text_model": "gpt-4.1-mini",
+    "default_vision_model": "gpt-4.1-mini",
+    "text_model_fallbacks": ["gpt-4.1-nano", "gpt-4.1-mini", "gpt-4o-mini"],
+    "vision_model_fallbacks": ["gpt-4.1-mini", "gpt-4o-mini", "gpt-4.1"],
+    "env_key": "OPENAI_API_KEY",
+    "token_note": "gpt-4.1-mini 兼顧繁體中文與截圖識別性價比。"
+  },
+  "openrouter": {
+    "label": "OpenRouter",
+    "protocol": "openai_compat",
+    "base_url": "https://openrouter.ai/api/v1",
+    "default_text_model": "google/gemini-2.5-flash-lite",
+    "default_vision_model": "google/gemini-2.5-flash-lite",
+    "text_model_fallbacks": ["google/gemini-2.5-flash-lite", "openai/gpt-4o-mini"],
+    "vision_model_fallbacks": ["google/gemini-2.5-flash-lite", "openai/gpt-4o-mini"],
+    "env_key": "OPENROUTER_API_KEY",
+    "token_note": "跨平台統一路由，請確認模型 ID 含服務商前綴。"
+  },
+  "siliconflow": {
+    "label": "矽基流動 SiliconFlow",
+    "protocol": "openai_compat",
+    "base_url": "https://api.siliconflow.cn/v1",
+    "default_text_model": "Qwen/Qwen2.5-72B-Instruct",
+    "default_vision_model": "Qwen/Qwen2.5-VL-72B-Instruct",
+    "text_model_fallbacks": ["Qwen/Qwen2.5-7B-Instruct", "Qwen/Qwen2.5-72B-Instruct"],
+    "vision_model_fallbacks": ["Qwen/Qwen2.5-VL-72B-Instruct"],
+    "env_key": "SILICONFLOW_API_KEY",
+    "token_note": "中文古籍與排盤表現佳。"
+  },
+  "ollama": {
+    "label": "本機 Ollama",
+    "protocol": "openai_compat",
+    "base_url": "http://127.0.0.1:11434/v1",
+    "default_text_model": "qwen2.5:14b",
+    "default_vision_model": "qwen2.5vl:7b",
+    "text_model_fallbacks": ["qwen2.5:7b", "qwen2.5:14b"],
+    "vision_model_fallbacks": ["qwen2.5vl:7b"],
+    "env_key": "",
+    "token_note": "純本機離線推理。"
+  },
+  "custom": {
+    "label": "自訂 OpenAI 相容端點",
+    "protocol": "openai_compat",
+    "base_url": "",
+    "default_text_model": "",
+    "default_vision_model": "",
+    "text_model_fallbacks": [],
+    "vision_model_fallbacks": [],
+    "env_key": "LIUYAO_API_KEY",
+    "token_note": "請自行填寫相容 /chat/completions 與 /models 的端點網址與模型名稱。"
+  }
+}

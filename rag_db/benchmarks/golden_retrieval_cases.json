@@ -1,0 +1,137 @@
+[
+  {
+    "id": "R01",
+    "group": "smoke",
+    "question": "世爻和應爻是什麼意思？",
+    "expected_source_prefix": "S025",
+    "expected_source_title": null,
+    "expected_pages": [36, 50],
+    "reason": "基礎篇 第五節安世應"
+  },
+  {
+    "id": "R02",
+    "group": "smoke",
+    "question": "五行相生相克的基本規則是什麼？",
+    "expected_source_prefix": "S025",
+    "expected_source_title": null,
+    "expected_pages": [16, 17],
+    "reason": "基礎篇 第二節五行生克"
+  },
+  {
+    "id": "R03",
+    "group": "smoke",
+    "question": "戊和戌是同一個字嗎？天干地支怎麼區分？",
+    "expected_source_prefix": "S025",
+    "expected_source_title": null,
+    "expected_pages": [22, 23],
+    "reason": "基礎篇 第五節天干"
+  },
+  {
+    "id": "R04",
+    "group": "smoke",
+    "question": "六爻怎麼安六親？",
+    "expected_source_prefix": "S025",
+    "expected_source_title": null,
+    "expected_pages": [34, 35, 36],
+    "reason": "基礎篇 裝六親相關頁"
+  },
+  {
+    "id": "R05",
+    "group": "smoke",
+    "question": "旬空怎麼查？",
+    "expected_source_prefix": "S025",
+    "expected_source_title": null,
+    "expected_pages": [62, 63],
+    "reason": "基礎篇 旬空相關章節"
+  },
+  {
+    "id": "R06",
+    "group": "smoke",
+    "question": "伏神和飛神有什麼關係？",
+    "expected_source_prefix": "S025",
+    "expected_source_title": null,
+    "expected_pages": [109, 110],
+    "reason": "基礎篇 伏神相關章節"
+  },
+  {
+    "id": "R07",
+    "group": "smoke",
+    "question": "用神怎麼選取？",
+    "expected_source_prefix": "S025",
+    "expected_source_title": null,
+    "expected_pages": [48, 49, 50],
+    "reason": "基礎篇 用神相關章節"
+  },
+  {
+    "id": "R08",
+    "group": "independent",
+    "question": "十二地支跟方位如何對應？",
+    "expected_source_prefix": "S025",
+    "expected_source_title": null,
+    "expected_pages": [23],
+    "reason": "基礎篇 PDF 第23頁地支方位清單"
+  },
+  {
+    "id": "R09",
+    "group": "independent",
+    "question": "變卦六親要依據哪個卦宮來裝？",
+    "expected_source_prefix": "S025",
+    "expected_source_title": null,
+    "expected_pages": [36],
+    "reason": "基礎篇 PDF 第36頁變卦六親仍依本卦"
+  },
+  {
+    "id": "R10",
+    "group": "independent",
+    "question": "天干總共有多少個？",
+    "expected_source_prefix": "S025",
+    "expected_source_title": null,
+    "expected_pages": [22],
+    "reason": "基礎篇 PDF 第22頁十天干"
+  },
+  {
+    "id": "R11",
+    "group": "independent",
+    "question": "哪一個六親代表我克者？",
+    "expected_source_prefix": "S025",
+    "expected_source_title": null,
+    "expected_pages": [35],
+    "reason": "基礎篇 PDF 第35頁六親排法"
+  },
+  {
+    "id": "R12",
+    "group": "independent",
+    "question": "丙戌日如何計算旬空？",
+    "expected_source_prefix": "S025",
+    "expected_source_title": null,
+    "expected_pages": [63],
+    "reason": "基礎篇 PDF 第63頁丙戌日例子"
+  },
+  {
+    "id": "R13",
+    "group": "independent",
+    "question": "什麼叫用神伏藏？",
+    "expected_source_prefix": "S025",
+    "expected_source_title": null,
+    "expected_pages": [109],
+    "reason": "基礎篇 PDF 第109頁用神伏藏"
+  },
+  {
+    "id": "R14",
+    "group": "confusable",
+    "question": "己、已、巳如何區分？",
+    "expected_source_prefix": "S025",
+    "expected_source_title": "基础篇（标准版） (1).pdf",
+    "expected_pages": [22],
+    "reason": "形近字己已巳天干地支辨析"
+  },
+  {
+    "id": "R15",
+    "group": "confusable",
+    "question": "戊和戌如何區分？",
+    "expected_source_prefix": "S025",
+    "expected_source_title": "基础篇（标准版） (1).pdf",
+    "expected_pages": [22],
+    "reason": "形近字戊戌天干地支辨析"
+  }
+]

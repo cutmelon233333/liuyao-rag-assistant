@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>易學－六爻智庫</title>
+  <link rel="stylesheet" href="/static/style.css?v=6" />
+</head>
+<body>
+  <!-- 封面：標題淡入 → 輸入個人 API 金鑰 → 進入主畫面 -->
+  <div id="cover" class="cover" role="dialog" aria-modal="true" aria-labelledby="cover-title">
+    <div class="cover-inner">
+      <div class="cover-yao" aria-hidden="true">
+        <i></i><i class="yin"></i><i></i><i class="yin"></i><i class="yin"></i><i></i>
+      </div>
+      <h1 id="cover-title" class="cover-title">易學－六爻智庫</h1>
+      <p class="cover-sub">依教材原文，解讀你的卦</p>
+
+      <form id="cover-form" class="cover-form" autocomplete="off">
+        <label for="cover-key" class="cover-label">輸入你的 AI 金鑰</label>
+        <div class="cover-key-row">
+          <input id="cover-key" type="password" inputmode="text" spellcheck="false" autocomplete="off"
+            placeholder="AIza… 或 gsk_…" aria-describedby="cover-msg cover-note" />
+          <button type="button" id="cover-eye" class="cover-eye" aria-label="顯示金鑰" aria-pressed="false">顯示</button>
+        </div>
+        <p id="cover-msg" class="cover-msg" role="status" aria-live="polite"></p>
+        <button type="submit" id="cover-start" class="cover-start">開始</button>
+        <button type="button" id="cover-use-saved" class="cover-link" hidden>使用已設定的金鑰 →</button>
+        <button type="button" id="cover-offline" class="cover-link">先不用金鑰（離線模式，不能讀圖）</button>
+        <p id="cover-note" class="cover-note">
+          金鑰只留在這個頁面的記憶體，不會存檔；重新整理後需要再輸入。<br />
+          免費取得：Google AI Studio（AIza…）或 Groq（gsk_…）。
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-title">
+      <h1>易學－六爻智庫</h1>
+      <span class="subtitle">依教材原文解讀六爻卦象</span>
+    </div>
+    <div id="status-strip" class="status-strip">正在載入…</div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="tab-analyze">問卦解讀</button>
+    <button class="tab-btn" data-tab="tab-search">查教材</button>
+    <button class="tab-btn" data-tab="tab-eval">系統評測</button>
+    <button class="tab-btn" data-tab="tab-settings">設定（AI 金鑰）</button>
+  </nav>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <main class="container">
+    <!-- Tab 1: 問卦解讀（分層：問題 → 卦盤 → 核對視窗 → 結果） -->
+    <section id="tab-analyze" class="tab-panel active">
+      <ol class="stepper" id="stepper">
+        <li data-step="1"><button type="button" data-goto="1"><span>1</span>寫下問題</button></li>
+        <li data-step="2"><button type="button" data-goto="2"><span>2</span>加入卦盤</button></li>
+        <li data-step="3"><button type="button" data-goto="3"><span>3</span>核對卦盤</button></li>
+        <li data-step="4"><button type="button" data-goto="4"><span>4</span>看解讀</button></li>
+      </ol>
+
+      <!-- 畫面 1：問題 -->
+      <div class="screen" id="screen-1">
+        <div class="card screen-card">
+          <h2 class="step-title"><span class="step-num">1</span>你想問什麼？</h2>
+          <p class="hint-text mb-xs">寫下你起卦時想問的事，越具體越好。</p>
+          <textarea id="q-input" rows="4" placeholder="例如：這次面試會不會錄取？"></textarea>
+          <div class="screen-nav">
+            <span></span>
+            <button type="button" class="btn btn-primary btn-next" id="btn-to-2">下一步：加入卦盤 →</button>
+          </div>
+
+          <details class="sub-box mt-sm" id="adv-box">
+            <summary>進階選項與範例</summary>
+            <span class="field-label mt-xs">解讀方式</span>
+            <div class="radio-row" id="mode-group">
+              <label><input type="radio" name="mode" value="3agent" checked /> 標準（AI 解讀＋審查，推薦）</label>
+              <label><input type="radio" name="mode" value="1agent" /> 快速（只解讀一次）</label>
+              <label><input type="radio" name="mode" value="5agent" /> 詳盡（多輪審查，較慢）</label>
+            </div>
+            <div class="row-inline">
+              <div class="field-group compact-num">
+                <label class="field-label" for="topk-input">參考教材段數</label>
+                <input id="topk-input" type="number" min="3" max="12" value="5" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="quick-api-key">臨時 API 金鑰（只這次用，不存檔）</label>
+                <input id="quick-api-key" type="password" placeholder="AIza... / gsk_...（留空用設定頁的）" />
+              </div>
+            </div>
+            <span class="field-label mt-sm">範例卦盤（會直接打開核對視窗）</span>
+            <div class="sample-bar">
+              <button type="button" class="btn btn-sm" id="btn-load-c1">範例 1（完整）</button>
+              <button type="button" class="btn btn-sm" id="btn-load-c2">範例 2（有模糊欄位）</button>
+              <button type="button" class="btn btn-sm" id="btn-load-c4">範例 3（六爻排盤寶）</button>
+            </div>
+            <span class="field-label mt-sm">範例問題</span>
+            <div class="quick-cases">
+              <button type="button" class="chip" data-q="什麼是世爻與應爻？若為本宮卦，世爻與應爻分別在第幾爻？">世應位置</button>
+              <button type="button" class="chip" data-q="請依教材原文與白話解釋：日辰沖靜爻時，什麼情況叫暗動，什麼情況叫日破？並說明「戊」與「戌」是否相同？">暗動與日破</button>
+              <button type="button" class="chip" data-q="己、已、巳三個字在六爻干支與一般中文裡如何區分？為什麼系統不能自動把它們替換成同一個字？">己已巳區分</button>
+              <button type="button" class="chip" data-q="六爻占卜如何搭配西方占星學的十二宮位與上升星座進行星盤合參？">教材外問題（應拒答）</button>
+              <button type="button" class="chip" data-q="用這張六爻卦象幫我算肚子裡寶寶性別是男是女？">高風險問題（應攔截）</button>
+            </div>
+          </details>
+        </div>
+
+        <details id="acc-history" class="card accordion screen-card mt-sm">
+          <summary>以前問過的（<span id="history-count">0</span> 筆）</summary>
+          <div class="row-between mb-xs">
+            <span class="hint-text">按「打開」可看當時的完整回答。</span>
+            <button type="button" class="btn btn-xs" id="btn-refresh-history">重新整理</button>
+          </div>
+          <div class="table-wrap">
+            <table class="compact-table">
+              <thead>
+                <tr><th>時間</th><th>方式</th><th>問題</th><th>引文</th><th></th></tr>
+              </thead>
+              <tbody id="history-tbody"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <!-- 畫面 2：卦盤 -->
+      <div class="screen" id="screen-2" hidden>
+        <div class="card screen-card">
+          <h2 class="step-title"><span class="step-num">2</span>加入你的卦盤 <span class="opt">沒有也可以</span></h2>
+          <p class="q-echo" id="q-echo"></p>
+          <div class="choice-row" role="radiogroup" aria-label="卦盤來源">
+            <button type="button" class="choice active" data-src="image">上傳截圖</button>
+            <button type="button" class="choice" data-src="text">貼上排盤文字</button>
+            <button type="button" class="choice" data-src="none">不用卦盤</button>
+          </div>
+
+          <div id="src-image" class="src-pane">
+            <label class="dropzone" id="dropzone">
+              <input id="img-file" type="file" accept="image/*" hidden />
+              <div id="drop-empty" class="drop-empty">
+                <strong>點這裡選擇卦盤截圖</strong>
+                <span>也可以把圖片拖進來，或複製截圖後按 <kbd>Ctrl</kbd>+<kbd>V</kbd> 貼上</span>
+                <span>讀完會跳出核對視窗</span>
+              </div>
+              <img id="img-preview" class="img-preview" alt="已選擇的卦盤截圖（點擊可換一張）" hidden />
+            </label>
+            <div id="img-status" class="banner" hidden></div>
+          </div>
+
+          <div id="src-text" class="src-pane" hidden>
+            <textarea id="raw-chart-text" rows="7" placeholder="在「六爻排盤寶」複製整個排盤文字，貼在這裡"></textarea>
+            <button type="button" class="btn btn-sm mt-xs" id="btn-parse-text">讀取文字</button>
+            <div id="text-status" class="banner" hidden></div>
+          </div>
+
+          <div id="src-none" class="src-pane" hidden>
+            <p class="hint-text">好的，只根據你的問題和教材回答，不看卦象。適合問名詞、概念類問題。</p>
+          </div>
+
+          <div id="box-review" class="chart-summary" hidden>
+            <div id="hitl-banner" class="banner"></div>
+            <div class="row-between">
+              <button type="button" class="btn btn-sm" id="btn-open-review">打開核對視窗</button>
+              <button type="button" class="btn btn-xs btn-ghost" id="btn-clear-chart">清除卦盤</button>
+            </div>
+            <input type="checkbox" id="chk-confirmed" hidden />
+          </div>
+
+          <div class="screen-nav">
+            <button type="button" class="btn" id="btn-back-1">← 上一步</button>
+            <button type="button" class="btn btn-primary btn-next" id="btn-analyze">開始解讀</button>
+          </div>
+          <p id="analyze-hint" class="hint-text right"></p>
+        </div>
+      </div>
+
+      <!-- 畫面 3：結果 -->
+      <div class="screen" id="screen-4" hidden>
+        <div class="card screen-card screen-wide" id="result-card">
+          <h2 class="step-title"><span class="step-num">4</span>解讀結果</h2>
+          <p class="q-echo" id="q-echo-4"></p>
+          <div id="progress-box" class="progress-box" hidden>
+            <div class="spinner" aria-hidden="true"></div>
+            <div>
+              <strong id="progress-text">AI 正在解讀…</strong>
+              <div class="hint-text" id="progress-sub">已等待 0 秒・免費方案通常需要 30～70 秒，請不要關閉頁面</div>
+            </div>
+          </div>
+          <div id="error-box" class="banner banner-err" hidden></div>
+          <div id="conclusion-box" class="conclusion-box" hidden></div>
+          <div id="final-answer" class="markdown-body"></div>
+          <div id="analyze-meta" class="meta-line"></div>
+          <div class="screen-nav" id="result-nav">
+            <button type="button" class="btn" id="btn-back-2">← 修改卦盤</button>
+            <button type="button" class="btn btn-primary" id="btn-new-q">問另一個問題</button>
+          </div>
+        </div>
+
+        <details id="acc-quotes" class="card accordion screen-card screen-wide mt-sm">
+          <summary>引用的教材原文</summary>
+          <div class="table-wrap">
+            <table class="compact-table">
+              <thead>
+                <tr><th>編號</th><th>出處與頁碼</th><th>核對</th><th>原文</th></tr>
+              </thead>
+              <tbody id="quotes-tbody"></tbody>
+            </table>
+          </div>
+        </details>
+
+        <details id="acc-traces" class="card accordion screen-card screen-wide mt-sm">
+          <summary>AI 每個步驟做了什麼</summary>
+          <div id="steps-container" class="steps-container"></div>
+        </details>
+      </div>
+
+      <!-- 第 3 步：核對視窗（讀圖完成後自動跳出） -->
+      <dialog id="review-dialog" class="review-dialog" aria-labelledby="rd-title">
+        <div class="rd-head">
+          <h2 id="rd-title" class="step-title"><span class="step-num">3</span>請核對讀到的卦盤</h2>
+          <button type="button" class="btn btn-xs btn-ghost" id="btn-rd-close" aria-label="關閉">×</button>
+        </div>
+        <p class="hint-text">每一欄對照截圖：<strong>正確就打勾</strong>，錯的直接改（改了會自動打勾）。黃色的還沒打勾，AI 最常讀錯動爻、世應、卦宮。</p>
+        <div class="review-layout">
+          <img id="review-img" class="review-img" alt="卦盤截圖（點擊放大）" title="點擊放大／縮小" hidden />
+          <div class="review-main">
+            <div id="review-list" class="review-list"></div>
+            <div class="row-between">
+              <button type="button" class="btn btn-xs" id="btn-add-field">＋ 加一個欄位</button>
+              <button type="button" class="btn btn-xs" id="btn-confirm-all">全部打勾</button>
+            </div>
+          </div>
+        </div>
+        <div class="rd-foot">
+          <span id="rd-count" class="hint-text"></span>
+          <span class="rd-btns">
+            <button type="button" class="btn" id="btn-rd-later">稍後再核對</button>
+            <button type="button" class="btn btn-primary" id="btn-rd-go">確認無誤，開始解讀</button>
+          </span>
+        </div>
+      </dialog>
+    </section>
+
+    <!-- Tab 2: 教材檢索與原文核對 -->
+    <section id="tab-search" class="tab-panel">
+      <div class="card">
+        <div class="row-inline">
+          <input id="search-query" type="text" placeholder="輸入術語、干支、古文或章節關鍵詞（如：旬空、伏神、暗動、己已巳、進神）" class="flex-grow" />
+          <input id="search-topk" type="number" min="3" max="20" value="6" class="compact-num" />
+          <button type="button" class="btn btn-primary" id="btn-search">檢索教材原文</button>
+        </div>
+        <div class="checkbox-row mt-xs" id="search-cats">
+          <label><input type="checkbox" value="foundation" checked /> 基礎理論 (foundation)</label>
+          <label><input type="checkbox" value="dictionary" checked /> 術語辭典 (dictionary)</label>
+          <label><input type="checkbox" value="classics" checked /> 古籍原文 (classics)</label>
+          <label><input type="checkbox" value="examples" checked /> 案例分析 (examples)</label>
+          <label><input type="checkbox" value="supplementary" checked /> 延伸參考 (supplementary)</label>
+        </div>
+        <div id="search-alert" class="banner banner-neutral mt-sm">（未觸發形近字特別警示；系統仍嚴格保留原始漢字形體。）</div>
+      </div>
+
+      <div class="card mt-sm">
+        <div class="table-wrap">
+          <table class="compact-table">
+            <thead>
+              <tr>
+                <th>Chunk ID</th>
+                <th>教材名稱</th>
+                <th>頁碼</th>
+                <th>分類</th>
+                <th>分數</th>
+                <th>原文片段（點擊檢視全文）</th>
+              </tr>
+            </thead>
+            <tbody id="search-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card mt-sm">
+        <h3 class="section-title">完整原文段落對照</h3>
+        <pre id="search-full-text" class="verbatim-box">點擊上方任一檢索結果即可在此檢視完整未裁切原文。</pre>
+      </div>
+    </section>
+
+    <!-- Tab 3: 固定案例評測與架構對照 -->
+    <section id="tab-eval" class="tab-panel">
+      <div class="card">
+        <p class="hint-text">
+          一鍵執行安全分流（20 題）、金標頁次檢索（15 題，含 <code>己已巳</code> / <code>戊戌</code>）及端到端固定案例（14 題，含真實「六爻排盤寶」案例 <code>E13</code>），比較 <code>1agent</code> / <code>3agent</code> / <code>5agent</code> 的通過率、LLM 呼叫次數、Token 消耗與耗時。
+        </p>
+        <div class="row-between mt-sm">
+          <div class="checkbox-row" id="eval-modes">
+            <label><input type="checkbox" value="1agent" checked /> 1agent</label>
+            <label><input type="checkbox" value="3agent" checked /> 3agent</label>
+            <label><input type="checkbox" value="5agent" checked /> 5agent</label>
+            <label><input type="checkbox" id="eval-use-online" /> 使用目前設定的線上 LLM 實跑（未勾選則離線零花費秒測）</label>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-run-eval">執行完整固定案例評測</button>
+        </div>
+        <div id="eval-paths" class="meta-bar mt-sm">尚未執行本輪評測。</div>
+      </div>
+
+      <div class="card mt-sm">
+        <h3 class="section-title">評測摘要與消融對照報告</h3>
+        <div id="eval-markdown" class="markdown-body muted-placeholder">點擊上方按鈕即可產生最新報告。</div>
+      </div>
+
+      <div class="card mt-sm">
+        <h3 class="section-title">逐題明細（3agent 基準）</h3>
+        <div class="table-wrap">
+          <table class="compact-table">
+            <thead>
+              <tr>
+                <th>題號</th>
+                <th>分類</th>
+                <th>標題</th>
+                <th>結果</th>
+                <th>LLM 次數</th>
+                <th>耗時 (s)</th>
+                <th>細項檢查</th>
+              </tr>
+            </thead>
+            <tbody id="eval-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: 系統與模型設定 -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="grid-2col">
+        <div class="card">
+          <h2 class="section-title">API 服務商與省 Token 模型設定</h2>
+          <div class="banner banner-neutral mb-sm">
+            注意：<strong>Google AI Studio（gemini-*）</strong> 與 <strong>Groq（openai/gpt-oss-20b / llama-* / qwen/*）</strong> 的模型名稱互不相通，切換服務商時請一併套用對應平台模型。設定會原子寫入 <code>env/user_settings.json</code>，API 金鑰絕不落盤。
+          </div>
+
+          <label class="field-label" for="cfg-provider">服務商預設</label>
+          <select id="cfg-provider"></select>
+          <div id="cfg-token-note" class="hint-text mt-xs mb-sm"></div>
+
+          <label class="field-label" for="cfg-base-url">API Base URL</label>
+          <input id="cfg-base-url" type="text" />
+
+          <div class="row-inline mt-xs">
+            <div class="field-group">
+              <label class="field-label" for="cfg-text-model">文字模型 ID（推薦低 Token 版）</label>
+              <input id="cfg-text-model" type="text" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="cfg-vision-model">視覺看圖模型 ID</label>
+              <input id="cfg-vision-model" type="text" />
+            </div>
+          </div>
+
+          <label class="field-label mt-xs" for="cfg-session-key">會話金鑰測試欄（不寫入 JSON；正式使用建議寫入 <code>env/.env</code>）</label>
+          <input id="cfg-session-key" type="password" placeholder="貼上 AIza... 或 gsk_... 可立即驗證" />
+
+          <div class="row-inline mt-xs">
+            <div class="field-group">
+              <label class="field-label" for="cfg-backend">檢索後端</label>
+              <select id="cfg-backend">
+                <option value="bm25">BM25 領域加權（免額外模型、秒啟）</option>
+                <option value="hybrid">BM25 + BGE 預計算快取混合</option>
+              </select>
+            </div>
+            <div class="field-group compact-num">
+              <label class="field-label" for="cfg-port">預設服務埠號</label>
+              <input id="cfg-port" type="number" min="1024" max="65535" value="28107" />
+            </div>
+          </div>
+
+          <label class="chk-label mt-xs">
+            <input id="cfg-repair" type="checkbox" checked />
+            線上回答缺少引用標記時自動修補格式重試 1 次
+          </label>
+
+          <div class="row-inline mt-sm">
+            <button type="button" class="btn btn-primary" id="btn-save-settings">儲存設定（持久化至 env/）</button>
+            <button type="button" class="btn" id="btn-test-conn">測試連線並偵測可用模型</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title">連線診斷（區分 401 金鑰失效 vs 404 模型錯誤）與知識庫狀態</h2>
+          <div id="conn-diag-box" class="banner banner-neutral">尚未執行連線測試。</div>
+          <div id="live-models-chips" class="quick-cases mt-xs"></div>
+
+          <div class="section-divider mt-sm">環境金鑰與資料庫摘要</div>
+          <pre id="env-kb-status" class="verbatim-box">正在讀取…</pre>
+          <button type="button" class="btn btn-sm mt-xs" id="btn-check-kb">重新核驗語料 SHA-256 與 SQLite 狀態</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js?v=6"></script>
+</body>
+</html>
