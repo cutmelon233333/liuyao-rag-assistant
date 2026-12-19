@@ -370,7 +370,9 @@ class LiuyaoPipeline:
             )
         )
 
-        if not sufficient or not ev_primary:
+        # 已有人工確認的卦盤時，問題本質是「解讀這個卦」：生活用詞（如團隊、止痛藥）不在教材中是正常的，
+        # 只要檢索到依據就繼續解讀；沒有卦盤的教材外提問才因核心概念缺漏而拒答。
+        if not ev_primary or (not sufficient and not has_confirmed):
             insufficient_msg = (
                 f"**現有教材證據不足，無法給出有根據的回答。**\n\n"
                 f"原因：{gap_reason or '檢索未命中相關段落。'}\n"
